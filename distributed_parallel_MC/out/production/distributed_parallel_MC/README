@@ -1,0 +1,61 @@
+
+Shared and Distributed version of MC for PI using Java socket.
+
+** SHARED MEMORY : 
+Pi.java 
+
+Code is derived from
+http://web.cs.iastate.edu/~smkautz/cs430s14/examples/thread_pool_examples/pi/Pi.java
+It implements MC following a task parallelism model and  Master/Worker paradigm
+written in Java for shared memory system.
+
+usage : set the number of throws per worker (totalCount) and the number of workers (numWorkers)
+make 
+make run
+
+Rk:
+For automatic generation and run, one can use .sh script : genANDcompute_*.sh
+it replaces string TOTALCOUNT and NUMWORKERS in *.java.GEN and modify *.java
+then it does 
+make
+make run 
+
+
+** DISTRIBUTED MEMORY
+MasterSocket.java
+WorkerSocket.java <<use>> class Master in Pi.java
+
+Each worker call the SHARED MEMORY program (Master().dorun() of Pi.java)
+Communication between Master and Worker enabled trough Socket.
+
+usage on a localhost: 
+One terminal for Master
+One terminal for each Worker
+
+on each server terminal (Worker):
+make
+java WorkerSocket <port>
+
+on client terminal (Master):
+make
+make run
+
+
+                M
+               /|\
+              / | \
+             /  |  \
+	    W	W   W
+
+
+** DISTRIBUTED + SHARED
+
+Example : 3 Workers (servers)
+	  2 Threads / server (From the SHARED Memory program the Worker is the Master and workers are the threads)
+                M
+               /|\
+              / | \
+             /  |  \
+	    W	W   W
+           /|   |\  | \
+           T T  T T T  T

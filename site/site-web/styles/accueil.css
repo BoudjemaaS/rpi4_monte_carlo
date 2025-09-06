@@ -1,0 +1,399 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-image: url('../images/background.jpg');
+    background-size: cover;
+    background-attachment: fixed;
+    text-align: center;
+}
+
+header {
+    color: #000;
+    padding: 20px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+header h1 {
+    font-size: 36px;
+    margin: 0 20px;
+    padding-bottom: 20px;
+    font-family: 'Orbitron', sans-serif;
+    text-transform: uppercase;
+}
+
+.logo img {
+    width: 100px;
+    height: auto;
+    margin-right: 20px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+}
+
+.nav-close {
+    display: none;
+}
+
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav li {
+    margin-right: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #000;
+    font-size: 20px;
+    position: relative;
+    text-transform: uppercase;
+    font-family: 'Kdam Thmor Pro', sans-serif;
+}
+
+nav a:hover {
+    color: #5aaefc;
+}
+
+nav a:after {
+    content: '';
+    height: 2px;
+    background-color: #000;
+    width: 0;
+    position: absolute;
+    bottom: -1px;
+    right: 0;
+    transition: 0.3s all ease-in-out;
+}
+
+nav a:hover:after {
+    width: 100%;
+    left: 0;
+}
+
+/* styles pour le sous-menu */
+.nav-item {
+    position: relative;
+}
+
+.submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    z-index: 1;
+    width: 125px;
+}
+
+.submenu-item {
+    padding: 7px;
+    font-size: 15px;
+    display: block;
+    color: #000;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.submenu-item:hover {
+    background-color: #5aaefc;
+    color: #fff;
+}
+
+/* Affiche le sous-menu lorsque l'élément parent est survolé */
+.nav-item:hover .submenu {
+    display: block;
+}
+
+/* Styles pour les sous-menus lorsqu'ils sont ouverts */
+.submenu-open {
+    display: none;
+    background-color: #fff;
+    color: #000;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    z-index: 1;
+    transition: right 0.3s ease;
+}
+
+.submenu-open .submenu-item {
+    display: block;
+    padding: 7px;
+    font-size: 15px;
+    color: #fff;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.submenu-open .submenu-item:hover {
+    background-color: #5aaefc;
+}
+
+.menu-hamburger {
+    display: none;
+}
+
+.menu-hamburger svg {
+    position: absolute;
+    top: 50px;
+    right: 50px;
+    width: 36px;
+    height: 36px;
+}
+
+@media screen and (max-width: 958px) {
+
+    .menu-hamburger {
+        display: block;
+        cursor: pointer;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 300px;
+        height: 100vh;
+        background-color: #f4f4f4;
+        color: #fff;
+        align-items: center;
+        justify-content: center;
+        display: none;
+        z-index: 2;
+    }
+
+    .nav-links.open {
+        display: flex;
+        animation: transformMenu 300ms ease-in-out forwards;
+    }
+
+    @keyframes transformMenu {
+        0% {
+            transform: translateX(100%);
+        }
+        100% {
+            transform: initial;
+        }
+    }
+
+
+    .nav-links.open {
+        transform: initial;
+    }
+
+    nav ul {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav a:hover {
+        color: #5aaefc;
+    }
+
+    .nav-item {
+        margin-right: 0;
+        margin-bottom: 150px;
+    }
+
+    .nav-item  a {
+        font-size: 20px;
+    }
+
+    .nav-close {
+        display: block;
+        cursor: pointer;
+    }
+
+    .nav-close svg {
+        stroke: #000;
+        position: absolute;
+        top: 50px;
+        right: 50px;
+        width: 36px;
+        height: 36px;
+    }
+
+    .submenu-open .submenu-item {
+        display: block;
+        padding: 7px;
+        font-size: 15px;
+        color: #000;
+        text-decoration: none;
+        transition: background-color 0.3s;
+    }
+
+    .overlay-menu {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: rgba(0,0,0,0.6);
+        display: none;
+        z-index: 2;
+    }
+
+    .overlay-menu.open {
+        display: block;
+    }
+
+    .submenu-item {
+        display: none;
+    }
+}
+
+.contenu-page {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.description {
+    background-color: #ffffff47;
+    margin: 100px auto;
+    height: 100%;
+    border-radius: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 600px;
+    padding: 35px;
+    backdrop-filter: blur(20px);
+}
+
+.description h1 {
+    color: #5aaefc;
+    font-size: 45px;
+}
+
+.description p {
+    color: #888787;
+    text-align: initial;
+    margin-top: 30px;
+}
+
+.images img {
+    width: 500px;
+    margin: 100px;
+    border-radius: 20px;
+}
+.description-m1 h1 {
+    font-size: 36px;
+    margin: 10px 0;
+    font-weight: bold;
+    color: #5aaefc;
+}
+
+.description-m1-img {
+    display: flex;
+    flex-direction: row;
+}
+
+.description-m1-img img {
+    width: 50%;
+    margin-right: 10px;
+}
+
+.button-link {
+    display: flex;
+    flex-direction: column;
+
+}
+
+.button-link a {
+    text-decoration: none;
+}
+
+.button-ml {
+    position: relative;
+    font-size: 19px;
+    height: 70px;
+    width: 270px;
+    margin-bottom: 30px;
+    margin-top: 30px;
+    background-color: #fff;
+    color: #5aaefc;
+    border-radius: 50px;
+    border: 3px solid #5aaefc ;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    z-index: 1;
+    transition: 0.3s;
+    overflow: hidden;
+}
+
+.button-ml::before {
+    content: "";
+    position: absolute;
+    height: 70px;
+    width: 280px;
+    border-radius: 50px;
+    background-color: #5aaefc ;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-weight: bold;
+    top: -2px;
+    left: -2px;
+    transform: translate(-100%);
+    transition: 0.3s;
+    z-index: -1;
+}
+
+.button-ml:hover {
+    color: #fff;
+    width: 280px;
+}
+
+.button-ml:hover::before {
+    transform: translate(0%);
+}
+
+.button-ml i {
+    display: none;
+}
+
+.button-ml:hover i {
+    display: flex;
+    flex-direction: column;
+}
+
+.button-home {
+    font-size: 19px;
+    height: 50px;
+    width: 200px;
+    margin-bottom: 30px;
+    background-color: #fff;
+    color: #000;
+    border-radius: 50px;
+    border: 3px solid #000;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.button-home:hover {
+    background-color: #000;
+    color: #fff;
+}
+
+footer {
+    height:200px;
+    position:relative;
+}
+
+footer small {
+    position:absolute;
+    bottom:0;
+}

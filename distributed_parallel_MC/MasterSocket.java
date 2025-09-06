@@ -1,0 +1,172 @@
+import java.io.*;
+import java.net.*;
+
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+/** Master is a client. It makes requests to numWorkers.
+ *   
+ */
+public class MasterSocket {
+    static int maxServer = 8;
+    static final int[] tab_port = {25545,25546,25547,25548,25549,25550,25551,25552};
+    static String[] tab_total_workers = new String[maxServer];
+    static final String ip = "127.0.0.1";
+    static BufferedReader[] reader = new BufferedReader[maxServer];
+    static PrintWriter[] writer = new PrintWriter[maxServer];
+    static Socket[] sockets = new Socket[maxServer];
+    
+    
+    public static void main(String[] args) throws Exception {
+
+	// MC parameters
+	int totalCount = 16000000; // total number of throws on a Worker
+	int numThreads = 1; // number of threads for each worker
+	long total = 0; // total number of throws inside quarter of disk
+	double pi; 
+
+	int numWorkers = maxServer;
+	BufferedReader bufferRead = new BufferedReader(new InputStreamReader(System.in));
+	String s; // for bufferRead
+
+	System.out.println("#########################################");
+	System.out.println("# Computation of PI by MC method        #");
+	System.out.println("#########################################");
+	
+	System.out.println("\n How many workers for computing PI (< maxServer): ");
+	try{
+	    s = bufferRead.readLine();
+	    numWorkers = Integer.parseInt(s);
+	}
+	catch(IOException ioE){
+	   ioE.printStackTrace();
+	}
+	
+//	for (int i=0; i<numWorkers; i++){
+//	    System.out.println("Enter worker"+ i +" port : ");
+//	    try{
+//		s = bufferRead.readLine();
+//		System.out.println("You select " + s);
+//		tab_port[i]=Integer.parseInt(s);
+//	    }
+//	    catch(IOException ioE){
+//		ioE.printStackTrace();
+//	    }
+//	}
+
+       //create worker's socket tab port
+       for(int i = 0 ; i < numWorkers ; i++) {
+	   sockets[i] = new Socket(ip, tab_port[i]);
+	   System.out.println("SOCKET = " + sockets[i]);
+	   
+	   reader[i] = new BufferedReader( new InputStreamReader(sockets[i].getInputStream()));
+	   writer[i] = new PrintWriter(new BufferedWriter(new OutputStreamWriter(sockets[i].getOutputStream())),true);
+       }
+
+
+       System.out.println("\n Number of throws per worker: ");
+       try{
+	   s = bufferRead.readLine();
+	   totalCount = Integer.parseInt(s);
+       }
+       catch(IOException ioE){
+	   ioE.printStackTrace();
+       }
+
+//       System.out.println("\n Number of thread per worker: ");
+//       try{
+//	   s = bufferRead.readLine();
+//	   numThreads = Integer.parseInt(s);
+//       }
+//       catch(IOException ioE){
+//	   ioE.printStackTrace();
+//       }
+
+       String totalCount_to_send;
+       String numWorkers_to_send;
+       int localCount;
+       localCount = totalCount / numThreads;
+       totalCount_to_send = String.valueOf(localCount);
+       numWorkers_to_send = String.valueOf(numThreads);
+       String message_repeat = "y";
+
+       long stopTime, startTime;
+
+       File resultFile = new File("./resPiMC_DIST.txt");
+       String data;
+       FileWriter fr = null;
+       fr = new FileWriter(resultFile,true);
+
+       //while (message_repeat.equals("y")){
+
+	   pi=0.0;
+	   total=0;
+
+	   startTime = System.currentTimeMillis();
+	   // initialize workers
+	   for(int i = 0 ; i < numWorkers ; i++) {
+	       writer[i].println(totalCount_to_send);// send localCount (number of throws per thread) to each worker
+	       writer[i].println(numWorkers_to_send);// send number of threads to each worker
+	   }
+	   
+	   //listen to workers's message 
+	   for(int i = 0 ; i < numWorkers ; i++) {
+	       tab_total_workers[i] = reader[i].readLine();      // read message from server
+	       System.out.println("Client sent: " + tab_total_workers[i]);
+	   }
+	   
+	   // compute PI with the result of each workers
+	   for(int i = 0 ; i < numWorkers ; i++) {
+	       total += Long.parseLong(tab_total_workers[i]);
+	   }
+	   pi = 4.0 * total / totalCount / numWorkers;
+
+	   stopTime = System.currentTimeMillis();
+	   System.out.println("\ntotal threw in"+ total );
+
+	   System.out.println("----------------------------");
+	   System.out.println("\nPi : " + pi );
+	   System.out.println("Error: " + (Math.abs((pi - Math.PI)) / Math.PI) +"\n");
+	   
+	   System.out.println("Ntot: " + totalCount*numWorkers);
+	   System.out.println("Available processors: " + numWorkers);
+	   System.out.println("Time Duration (ms): " + (stopTime - startTime) + "\n");
+	   
+	   try {   
+	       data = (Math.abs((pi - Math.PI)) / Math.PI) +" "+ totalCount*numWorkers +" "+ numWorkers +" "+" "+ numThreads +" "+(stopTime - startTime)+"\n";
+	       fr.write(data);
+	   } catch (IOException e) {
+	       e.printStackTrace();
+	   }
+
+	   System.out.println( );
+	   System.out.println("----------------------------");
+
+//	   System.out.println("\n Repeat computation (y/N): ");
+//	   try{
+//	       message_repeat = bufferRead.readLine();
+//	   }
+//	   catch(IOException ioE){
+//	       ioE.printStackTrace();
+//	   }
+       //}
+
+       //close resultFile
+       try {
+	   fr.close();
+       } catch (IOException e) {
+	   e.printStackTrace();
+       }
+       
+       for(int i = 0 ; i < numWorkers ; i++) {
+	   System.out.println("END");     // Send ending message
+	   //writer[i].println("END") ;
+	   reader[i].close();
+	   writer[i].close();
+	   sockets[i].close();
+       }
+   }
+}

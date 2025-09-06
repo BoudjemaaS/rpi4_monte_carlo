@@ -1,0 +1,89 @@
+    <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>SAE Site web</title>
+    <link rel="stylesheet" type="text/css" href="../styles/accueil.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kdam+Thmor+Pro&family=Orbitron:wght@600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="overlay-menu" onclick="closeMenu()"></div>
+    <header>
+        <div class="logo">
+            <img src="../images/logo.png" alt="Logo du site">
+        </div>
+        <h1>Big Brain</h1>
+        <nav>
+            <div class="nav-links">
+                <div class="nav-close" onclick="closeMenu()">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </div>
+                <ul>
+                    <li class="nav-item">
+                        <a class="module1" href="#">Module 1</a>
+                        <div class="submenu">
+                            <a href="#" class="submenu-item" id="submenu-item-m1">Voir la description</a>
+                            <a href="module1.html" class="submenu-item" >Lancer le programme directement</a>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="module2" href="#">Module 2</a>
+                        <div class="submenu">
+                            <a href="#" class="submenu-item" id="submenu-item-m2">Voir la description</a>
+                            <a href="module2.html" class="submenu-item">Lancer le programme directement</a>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="module3" href="#">Module 3</a>
+                        <div class="submenu">
+                            <a href="#" class="submenu-item">Voir la description</a>
+                            <a href="#" class="submenu-item">Lancer le programme directement</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+        <div class="menu-hamburger" onclick="openMenu()">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+        </div>
+    </header>
+    <div class="contenu-page">
+        <div class="description">
+            <h1>Bienvenue sur notre site !</h1>
+            <p>Voici la description de notre site. <br>
+                Lorem ipsum dolor sit amet,
+                consectetur adipiscing elit,
+                sed do eiusmod tempor incididunt
+                Ut enim ad minim veniam, quis nostrud
+                Lorem ipsum dolor sit amet,
+                consectetur adipiscing elit,
+                sed do eiusmod tempor incididunt
+                Ut enim ad minim veniam, quis nostrud
+                Lorem ipsum dolor sit amet,
+                consectetur adipiscing elit,
+                sed do eiusmod tempor incididunt
+                Ut enim ad minim veniam, quis nostrud
+
+            </p>
+        </div>
+        <div class="images">
+            <img src="../images/ML.jpg" alt="machine learning image">
+        </div>
+    </div>
+    <div class="contenu2"></div>
+<script src="../js/script.js"></script>
+</body>
+<footer>
+    <small>Copyright © 2023 BigBrain.com. Tous droits réservés.</small>
+</footer>
+</html>
